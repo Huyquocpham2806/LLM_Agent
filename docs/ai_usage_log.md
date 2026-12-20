@@ -7,3 +7,4 @@ Ghi nhận các lần sử dụng công cụ AI trong quá trình thực hiện 
 | Ngày | Thành viên | Công cụ AI | Mục đích sử dụng | Phần / File liên quan |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-20 | Huy | Antigravity | Tư vấn phân chia thứ tự ưu tiên khởi tạo dự án và dựng khung boilerplate ban đầu (`pyproject.toml`, `.gitignore`, `README.md`, cấu trúc thư mục) | `pyproject.toml`, `.gitignore`, `README.md`, `docs/` |
+| 2026-12-21 | Thiên | Antigravity | Giải thích vai trò trong WBS, khái niệm Exception và kế thừa từ lớp `Exception` trong Python; review code tự viết, hướng dẫn sửa lỗi định dạng Ruff, kiểm tra (`ruff`, `mypy`, `pytest`) và quy trình Git PR | `src/llm_agent/exceptions.py` |
