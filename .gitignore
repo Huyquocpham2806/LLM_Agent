@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Linters, type-checkers & tests
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Secrets & local environment
+.env
+.env.*
+*.key
+*.pem
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Course prompt PDF & internal team planning docs (keep local only)
+2627_TTNT_Final project.pdf
+PHAN_CHIA_CONG_VIEC.md
+MO_TA_DO_AN.md
