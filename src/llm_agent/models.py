@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import ClassVar
+from typing import ClassVar, Self
 
 
 def _utc_now() -> str:
@@ -68,3 +68,33 @@ class LLMResponse:
             return f"Final: {self.final_answer}"
         else:
             return f"Action: {self.action}({self.action_input})"
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> Self:
+        """Create an LLMResponse from a 4-key dictionary."""
+        thought = data.get("thought")
+        if not isinstance(thought, str):
+            raise ValueError("Field 'thought' must be a string.")
+
+        action = data.get("action")
+        if action is not None and not isinstance(action, str):
+            raise ValueError("Field 'action' must be a string or None.")
+
+        raw_input = data.get("action_input")
+        if raw_input is None:
+            action_input: dict[str, object] = {}
+        elif isinstance(raw_input, dict):
+            action_input = {str(k): v for k, v in raw_input.items()}
+        else:
+            raise ValueError("Field 'action_input' must be a dict.")
+
+        final_answer = data.get("final_answer")
+        if final_answer is not None and not isinstance(final_answer, str):
+            raise ValueError("Field 'final_answer' must be a string or None.")
+
+        return cls(
+            thought=thought,
+            action=action,
+            action_input=action_input,
+            final_answer=final_answer,
+        )
