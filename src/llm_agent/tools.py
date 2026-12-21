@@ -1,8 +1,10 @@
 """Base tool interface and concrete tools for the LLM Agent framework."""
 import ast
+import json
 import operator
 from abc import ABC, abstractmethod
 from collections.abc import Callable
+from pathlib import Path
 
 from llm_agent.exceptions import ToolError
 
@@ -98,6 +100,77 @@ class Calculator(BaseTool):
         result = _eval_node(tree)
         return str(result)
 
+class LocalDataTool(BaseTool):
+    """Abstract base class for tools operating inside a data directory."""
 
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        data_dir: Path,
+    ) -> None:
+        """Initialize tool with name, description, and data directory."""
+        super().__init__(name, description)
+        self._data_dir = data_dir.resolve()
+
+    @property
+    def data_dir(self) -> Path:
+        """Return the resolved base data directory."""
+        return self._data_dir
+
+    def _resolve_safe_path(self, filename: str) -> Path:
+        """Resolve filename inside data_dir and block path traversal."""
+        if not filename.strip():
+            raise ToolError("File name is not-empty.")
+        target = (self._data_dir / filename).resolve()
+        if not target.is_relative_to(self._data_dir):
+            raise ToolError("Path is outside the allowed data directory.")
+        return target
+class LookupTool(LocalDataTool):
+    """Look up mock data from a JSON file inside data_dir."""
+
+    def __init__(
+        self,
+        data_dir: Path = Path("data"),
+        filename: str = "lookup.json",
+    ) -> None:
+        """Initialize the lookup tool."""
+        super().__init__(
+            "lookup",
+            "Look up mock weather or exchange rates.",
+            data_dir,
+        )
+        self._filename = filename
+
+
+    def execute(self, args: dict[str, object]) -> str:
+        """Look up a value by category and key in the JSON file."""
+        category = args.get("category")
+        key = args.get("key")
+        if not isinstance(category, str) or not category.strip():
+            raise ToolError("Category must be a non-empty string.")
+        if not isinstance(key, str) or not key.strip():
+            raise ToolError("Key must be a non-empty string.")
+        category = category.strip()
+        key = key.strip()
+        path = self._resolve_safe_path(self._filename)
+        try:
+            with open(path, encoding = "utf-8") as f:
+                data = json.load(f)
+        except FileNotFoundError as exc:
+            raise ToolError(f"Not found find: {self._filename}") from exc
+        except json.JSONDecodeError as exc:
+            raise ToolError(f"Error format: {self._filename}") from exc
+        except OSError as exc:
+            raise ToolError(f"Not read file: {self._filename}") from exc
+        if not isinstance(data, dict):
+            raise ToolError("Information Json file must be object.")
+        section = data.get(category)
+        if not isinstance(section, dict):
+            raise ToolError(f"Not found category: {category!r}")
+        value = section.get(key)
+        if key not in section:
+            raise ToolError(f"Not found key {key!r} in category {category!r}.")
+        return str(value)
 
 
