@@ -5,6 +5,7 @@ import operator
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 from pathlib import Path
+from typing import Self
 
 from llm_agent.exceptions import ToolError
 
@@ -174,3 +175,77 @@ class LookupTool(LocalDataTool):
         return str(value)
 
 
+class ToolRegistry:
+    """Manage and execute registered tools polymorphically."""
+
+    def __init__(self) -> None:
+        """Initialize an empty tool registry."""
+        self._tools: dict[str, BaseTool] =  {}
+    def register(self, tool: BaseTool) -> None:
+        """Register a tool by its name."""
+        if tool.name in self._tools:
+            raise ToolError(f"{tool.name} existed.")
+        self._tools[tool.name] = tool
+
+    def get(self, name: str) -> BaseTool:
+        """Return a registered tool by name or raise ToolError."""
+        tool = self._tools.get(name)
+        if tool is None:
+            raise ToolError(f"{name} not existed.")
+        return tool
+    def execute(self, name: str, args: dict[str, object]) -> str:
+        """Execute a registered tool polymorphically without isinstance."""
+        tool = self.get(name)
+        return tool.execute(args)
+    def get_schemas(self) -> list[dict[str, object]]:
+        """Return tool metadata dicts matching LLMClient.generate."""
+        return [
+            {"name": tool.name, "description": tool.description}
+            for tool in self._tools.values()
+        ]
+    def as_dict(self) -> dict[str, BaseTool]:
+        """Return a shallow copy."""
+        return dict(self._tools)
+
+    def __len__(self) -> int:
+        """Return the number of registered tools."""
+        return len(self._tools)
+
+    def __contains__(self, name: object) -> bool:
+        """Return True if a tool with this name is registered."""
+        return name in self._tools
+
+    @classmethod
+    def from_config(
+        cls,
+        config_path: Path,
+        data_dir: Path = Path("data"),
+    ) -> Self:
+        """Build a ToolRegistry from a JSON config file."""
+        try:
+            raw_text = config_path.read_text(encoding="utf-8")
+            data = json.loads(raw_text)
+        except (FileNotFoundError, json.JSONDecodeError, OSError) as exc:
+                raise ToolError(
+                f"Failed to load tool config from {config_path}: {exc}"
+            ) from exc
+
+        if not isinstance(data, dict):
+            raise ToolError("Tool config must be a JSON object.")
+
+        enabled = data.get("enabled_tools")
+        if not isinstance(enabled, list) or not enabled:
+            raise ToolError("'enabled_tools' must be a non-empty list.")
+
+        creators: dict[str, Callable[[], BaseTool]] = {
+            "calculator": Calculator,
+            "lookup": lambda: LookupTool(data_dir=data_dir),
+        }
+
+        registry = cls()
+        for name in enabled:
+            if not isinstance(name, str) or name not in creators:
+                raise ToolError(f"Unsupported or invalid tool name: {name!r}")
+            registry.register(creators[name]())
+
+        return registry
