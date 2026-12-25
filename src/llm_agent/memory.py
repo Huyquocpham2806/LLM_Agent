@@ -46,7 +46,6 @@ class ConversationMemory:
 
     def __len__(self) -> int:
         """Return the number of stored messages."""
-        # TODO 1: return len(self._messages)
         return len(self._messages)
 
     def __iter__(self) -> Iterator[Message]:

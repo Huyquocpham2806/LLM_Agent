@@ -103,5 +103,4 @@ class FakeLLM:
                 raise LLMError(f"Invalid item: {exc}") from exc
             responses.append(res)
 
-
         return cls(responses=responses, model_name=model_name)
