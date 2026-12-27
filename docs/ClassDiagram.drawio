@@ -1,0 +1,420 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="LLM-Agent-M1" name="Sơ đồ lớp">
+    <mxGraphModel dx="2733" dy="1945" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2710" pageHeight="1780" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=37;fontColor=#182D44;fontStyle=1;strokeColor=none;fillColor=none;" value="LLM_Agent   /   Sơ đồ lớp" vertex="1">
+          <mxGeometry height="53" width="740" x="70" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#4A627A;fontStyle=1;strokeColor=none;fillColor=none;" value="&lt;code dir=&quot;ltr&quot;&gt;MỐC 1 • src/llm_agent/&lt;/code&gt;" vertex="1">
+          <mxGeometry height="41" width="1145" x="1510" y="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" style="rounded=0;strokeColor=none;fillColor=#BCCBD8;" value="" vertex="1">
+          <mxGeometry height="2" width="2585" x="70" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="350" width="550" x="70" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry-class" connectable="0" parent="ToolRegistry" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7F2E9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#075F59;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;ToolRegistry&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="550" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry-attr" connectable="0" parent="ToolRegistry" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _tools: dict[str, BaseTool]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="550" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry-ops" connectable="0" parent="ToolRegistry" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(): None&lt;br&gt;+ register(tool: BaseTool): None&lt;br&gt;+ get(name: str): BaseTool&lt;br&gt;+ execute(name: str, args: dict[str, object]): str&lt;br&gt;+ get_schemas(): list[dict[str, object]]&lt;br&gt;+ as_dict(): dict[str, BaseTool]&lt;br&gt;+ __len__(): int&lt;br&gt;+ __contains__(name: object): bool&lt;br&gt;+ from_config(config_path: Path,&lt;br&gt;&lt;span style=&quot;padding-left: 28px;&quot;&gt;data_dir: Path = Path(&quot;data&quot;)): Self&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="258" width="550" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseTool" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="247" width="550" x="70" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseTool-class" connectable="0" parent="BaseTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7F2E9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#075F59;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«abstract»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;&lt;i&gt;BaseTool&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="550" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseTool-attr" connectable="0" parent="BaseTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _name: str&lt;br&gt;- _description: str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="550" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseTool-ops" connectable="0" parent="BaseTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(name: str, description: str): None&lt;br&gt;+ name: str  {readOnly}&lt;br&gt;+ description: str  {readOnly}&lt;br&gt;&lt;i&gt;+ execute(args: dict[str, object]): str&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="550" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="Calculator" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="149" width="550" x="70" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="Calculator-class" connectable="0" parent="Calculator" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7F2E9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#075F59;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;Calculator&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="550" as="geometry" />
+        </mxCell>
+        <mxCell id="Calculator-attr" connectable="0" parent="Calculator" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="33" width="550" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Calculator-ops" connectable="0" parent="Calculator" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(): None&lt;br&gt;+ execute(args: dict[str, object]): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="550" y="83" as="geometry" />
+        </mxCell>
+        <mxCell id="LocalDataTool" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="199" width="550" x="70" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="LocalDataTool-class" connectable="0" parent="LocalDataTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7F2E9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#075F59;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«abstract»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;&lt;i&gt;LocalDataTool&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="550" as="geometry" />
+        </mxCell>
+        <mxCell id="LocalDataTool-attr" connectable="0" parent="LocalDataTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _data_dir: Path&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="550" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="LocalDataTool-ops" connectable="0" parent="LocalDataTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(name: str, description: str, data_dir: Path): None&lt;br&gt;+ data_dir: Path  {readOnly}&lt;br&gt;# _resolve_safe_path(filename: str): Path&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="550" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="LookupTool" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="182" width="550" x="70" y="1503" as="geometry" />
+        </mxCell>
+        <mxCell id="LookupTool-class" connectable="0" parent="LookupTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7F2E9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#075F59;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;LookupTool&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="550" as="geometry" />
+        </mxCell>
+        <mxCell id="LookupTool-attr" connectable="0" parent="LookupTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _filename: str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="550" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="LookupTool-ops" connectable="0" parent="LookupTool" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(data_dir: Path = Path(&amp;quot;data&amp;quot;),&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;filename: str = &amp;quot;lookup.json&amp;quot;): None&lt;/span&gt;&lt;br&gt;+ execute(args: dict[str, object]): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="550" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="566" width="620" x="740" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-class" connectable="0" parent="Agent" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#D7E9FF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#134C86;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;Agent&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="620" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-attr" connectable="0" parent="Agent" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _name: str&lt;br&gt;- _llm: LLMClient&lt;br&gt;- _tools: dict[str, BaseTool]&lt;br&gt;- _strategy: PlanningStrategy&lt;br&gt;- _memory: ConversationMemory&lt;br&gt;- _max_steps: int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="162" width="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-ops" connectable="0" parent="Agent" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(name: str, llm: LLMClient,&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;tools: ToolRegistry | Sequence[BaseTool] | None = None,&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;strategy: PlanningStrategy | None = None,&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;memory: ConversationMemory | None = None,&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;max_steps: int = 10): None&lt;/span&gt;&lt;br&gt;# _normalize_tools(tools: ToolRegistry | Sequence[BaseTool]&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;| None): dict[str, BaseTool]&lt;/span&gt;&lt;br&gt;+ name: str  {readOnly}&lt;br&gt;+ max_steps: int  {get, set}&lt;br&gt;+ strategy: PlanningStrategy  {get, set}&lt;br&gt;+ memory: ConversationMemory  {readOnly}&lt;br&gt;+ tools: dict[str, BaseTool]  {readOnly}&lt;br&gt;+ run(task: str, on_step: StepCallback | None = None): str&lt;br&gt;+ __repr__(): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="354" width="620" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanningStrategy" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="334" width="620" x="760" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanningStrategy-class" connectable="0" parent="PlanningStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#E1EEFE;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#134C86;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«abstract»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;&lt;i&gt;PlanningStrategy&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="620" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanningStrategy-attr" connectable="0" parent="PlanningStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="33" width="620" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanningStrategy-ops" connectable="0" parent="PlanningStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;&lt;i&gt;+ name: str  {readOnly}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ execute(task: str, llm: LLMClient, tools: Mapping[str, BaseTool],&lt;/i&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;&lt;i&gt;max_steps: int = 10, on_step: StepCallback | None = None): str&lt;/i&gt;&lt;/span&gt;&lt;br&gt;# _validate_inputs(task: str, max_steps: int): str&lt;br&gt;# _build_tool_schemas(&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;tools: Mapping[str, BaseTool]): list[dict[str, object]]&lt;/span&gt;&lt;br&gt;# _invoke_tool(tools: Mapping[str, BaseTool], action: str,&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;action_input: dict[str, object]): str&lt;/span&gt;&lt;br&gt;+ __repr__(): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="234" width="620" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ReActStrategy" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="269" width="620" x="750" y="1416" as="geometry" />
+        </mxCell>
+        <mxCell id="ReActStrategy-class" connectable="0" parent="ReActStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#E1EEFE;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#134C86;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;ReActStrategy&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="620" as="geometry" />
+        </mxCell>
+        <mxCell id="ReActStrategy-attr" connectable="0" parent="ReActStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="33" width="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ReActStrategy-ops" connectable="0" parent="ReActStrategy" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ name: str  {readOnly}&lt;br&gt;# _build_initial_messages(task: str,&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;tools: Mapping[str, BaseTool]): list[Message]&lt;/span&gt;&lt;br&gt;# _format_assistant_message(response: LLMResponse): Message&lt;br&gt;# _format_tool_message(observation: str): Message&lt;br&gt;+ execute(task: str, llm: LLMClient, tools: Mapping[str, BaseTool],&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;max_steps: int = 10, on_step: StepCallback | None = None): str&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="620" y="83" as="geometry" />
+        </mxCell>
+        <mxCell id="ConversationMemory" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="350" width="530" x="1500" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="ConversationMemory-class" connectable="0" parent="ConversationMemory" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#EEE7FF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#58408D;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;ConversationMemory&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="530" as="geometry" />
+        </mxCell>
+        <mxCell id="ConversationMemory-attr" connectable="0" parent="ConversationMemory" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;- _messages: list[Message]&lt;br&gt;- _max_messages: int | None&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="530" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ConversationMemory-ops" connectable="0" parent="ConversationMemory" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(max_messages: int | None = None): None&lt;br&gt;+ max_messages: int | None  {get, set}&lt;br&gt;+ add(message: Message): None&lt;br&gt;+ get_messages(): list[Message]&lt;br&gt;+ clear(): None&lt;br&gt;+ __len__(): int&lt;br&gt;+ __iter__(): Iterator[Message]&lt;br&gt;+ __contains__(item: object): bool&lt;br&gt;+ __repr__(): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="234" width="530" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMClient" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="214" width="530" x="1500" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMClient-class" connectable="0" parent="LLMClient" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#EEE7FF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#58408D;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«Protocol»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;LLMClient&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="530" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMClient-attr" connectable="0" parent="LLMClient" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="33" width="530" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMClient-ops" connectable="0" parent="LLMClient" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ model_name: str  {readOnly}&lt;br&gt;+ generate(messages: Sequence[Message],&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;tools: Sequence[dict[str, object]]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;| None = None): LLMResponse&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="530" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="422" width="530" x="1530" y="895" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM-class" connectable="0" parent="FakeLLM" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#EEE7FF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#58408D;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;FakeLLM&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="530" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM-attr" connectable="0" parent="FakeLLM" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ total_calls: int = 0&lt;br&gt;- _model_name: str&lt;br&gt;- _responses: list[LLMResponse]&lt;br&gt;- _call_count: int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="530" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM-ops" connectable="0" parent="FakeLLM" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __init__(responses: Sequence[LLMResponse],&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;model_name: str = &quot;fake-llm&quot;): None&lt;/span&gt;&lt;br&gt;+ model_name: str  {readOnly}&lt;br&gt;+ call_count: int  {readOnly}&lt;br&gt;+ generate(messages: Sequence[Message],&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;tools: Sequence[dict[str, object]]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;padding-left:28px&quot;&gt;| None = None): LLMResponse&lt;/span&gt;&lt;br&gt;+ __repr__(): str&lt;br&gt;+&lt;u&gt; &lt;/u&gt;from_json(path: str | Path,&lt;br&gt;&lt;span style=&quot;padding-left: 28px;&quot;&gt;model_name: str = &quot;fake-llm&quot;): Self&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="258" width="530" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMResponse" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="295" width="530" x="1490" y="1403" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMResponse-class" connectable="0" parent="LLMResponse" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F0ECFA;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#5A4883;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«dataclass, frozen»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;LLMResponse&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="530" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMResponse-attr" connectable="0" parent="LLMResponse" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ thought: str&lt;br&gt;+ action: str | None = None&lt;br&gt;+ action_input: dict[str, object]&lt;br&gt;+ final_answer: str | None = None&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="530" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMResponse-ops" connectable="0" parent="LLMResponse" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __post_init__(): None&lt;br&gt;+ is_final: bool  {readOnly}&lt;br&gt;+ __str__(): str&lt;br&gt;+ from_dict(data: dict[str, object]): Self&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="530" y="181" as="geometry" />
+        </mxCell>
+        <mxCell id="AgentError" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="102" width="215" x="2160" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="AgentError-class" connectable="0" parent="AgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FCE5D9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#8E391F;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;AgentError&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="215" as="geometry" />
+        </mxCell>
+        <mxCell id="AgentError-attr" connectable="0" parent="AgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="AgentError-ops" connectable="0" parent="AgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMAgentError" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="102" width="215" x="2440" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMAgentError-class" connectable="0" parent="LLMAgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FCE5D9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#8E391F;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;LLMAgentError&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="215" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMAgentError-attr" connectable="0" parent="LLMAgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMAgentError-ops" connectable="0" parent="LLMAgentError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMError" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="102" width="215" x="2160" y="411" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMError-class" connectable="0" parent="LLMError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FCE5D9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#8E391F;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;LLMError&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="215" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMError-attr" connectable="0" parent="LLMError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMError-ops" connectable="0" parent="LLMError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolError" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="102" width="215" x="2440" y="411" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolError-class" connectable="0" parent="ToolError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FCE5D9;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#8E391F;" value="&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;ToolError&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="215" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolError-attr" connectable="0" parent="ToolError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolError-ops" connectable="0" parent="ToolError" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="" vertex="1">
+          <mxGeometry height="26" width="215" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="Message" parent="1" style="group;html=1;recursiveResize=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="247" width="495" x="2160" y="628.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Message-class" connectable="0" parent="Message" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F0ECFA;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#5A4883;" value="&lt;div style=&quot;font-size:16px;line-height:21px&quot;&gt;«dataclass, frozen»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;line-height:28px&quot;&gt;Message&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="495" as="geometry" />
+        </mxCell>
+        <mxCell id="Message-attr" connectable="0" parent="Message" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#F7FAFD;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ VALID_ROLES: tuple[str, ...]&lt;br&gt;+ role: str&lt;br&gt;+ content: str&lt;br&gt;+ timestamp: str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="114" width="495" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="Message-ops" connectable="0" parent="Message" style="rounded=0;html=1;whiteSpace=nowrap;strokeColor=#435971;strokeWidth=1.6;fillColor=#FFFFFF;fontFamily=Arial;spacing=0;resizable=0;movable=0;rotatable=0;align=left;verticalAlign=middle;spacingLeft=15;fontSize=18;fontColor=#182D44;" value="&lt;div style=&quot;line-height:24px;white-space:nowrap&quot;&gt;+ __post_init__(): None&lt;br&gt;+ __str__(): str&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="495" y="181" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry-to-BaseTool" edge="1" parent="1" source="ToolRegistry" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=diamond;startFill=0;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.4981818;exitY=1.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4981818;entryY=0.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="BaseTool" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ToolRegistry-to-BaseTool-m0" connectable="0" parent="ToolRegistry-to-BaseTool" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="22" y="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ToolRegistry-to-BaseTool-m1" connectable="0" parent="ToolRegistry-to-BaseTool" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="28" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Calculator-to-BaseTool" edge="1" parent="1" source="Calculator" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.4981818;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4981818;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="BaseTool" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LocalDataTool-to-BaseTool" edge="1" parent="1" source="LocalDataTool" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.0000000;exitY=0.4020101;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.5506073;entryDx=0;entryDy=0;entryPerimeter=0;" target="BaseTool" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="1260" />
+              <mxPoint x="25" y="746" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LookupTool-to-LocalDataTool" edge="1" parent="1" source="LookupTool" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.4981818;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4981818;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="LocalDataTool" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-ToolRegistry" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=open;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=0.0000000;exitY=0.2897527;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000000;entryY=0.4685714;entryDx=0;entryDy=0;entryPerimeter=0;" target="ToolRegistry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-BaseTool" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=diamond;startFill=0;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.0000000;exitY=0.9134276;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000000;entryY=0.2914980;entryDx=0;entryDy=0;entryPerimeter=0;" target="BaseTool" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-BaseTool-m0" connectable="0" parent="Agent-to-BaseTool" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-22" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-BaseTool-m1" connectable="0" parent="Agent-to-BaseTool" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="28" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-PlanningStrategy" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.5000000;exitY=1.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000000;entryY=0.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="PlanningStrategy" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-PlanningStrategy-m0" connectable="0" parent="Agent-to-PlanningStrategy" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="19" y="21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-PlanningStrategy-m1" connectable="0" parent="Agent-to-PlanningStrategy" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="19" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ReActStrategy-to-PlanningStrategy" edge="1" parent="1" source="ReActStrategy" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.5000000;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000000;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="PlanningStrategy" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanningStrategy-to-BaseTool" edge="1" parent="1" source="PlanningStrategy" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=open;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=0.0000000;exitY=0.3143713;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000000;entryY=0.7570850;entryDx=0;entryDy=0;entryPerimeter=0;" target="BaseTool" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="683" y="1010" />
+              <mxPoint x="683" y="797" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-ConversationMemory" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=1.0000000;exitY=0.2650177;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.4285714;entryDx=0;entryDy=0;entryPerimeter=0;" target="ConversationMemory" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-ConversationMemory-m0" connectable="0" parent="Agent-to-ConversationMemory" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="21" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-ConversationMemory-m1" connectable="0" parent="Agent-to-ConversationMemory" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-21" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-LLMClient" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=1.0000000;exitY=0.9134276;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.4065421;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMClient" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Agent-to-LLMClient-m0" connectable="0" parent="Agent-to-LLMClient" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="21" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-LLMClient-m1" connectable="0" parent="Agent-to-LLMClient" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-21" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PlanningStrategy-to-LLMClient" edge="1" parent="1" source="PlanningStrategy" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=open;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=1.0000000;exitY=0.3143713;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.7663551;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMClient" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1435" y="1010" />
+              <mxPoint x="1435" y="759" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FakeLLM-to-LLMClient" edge="1" parent="1" source="FakeLLM" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=0.5000000;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000000;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMClient" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM-to-LLMResponse" edge="1" parent="1" source="FakeLLM" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=diamond;startFill=1;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.5000000;exitY=1.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000000;entryY=0.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMResponse" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FakeLLM-to-LLMResponse-m0" connectable="0" parent="FakeLLM-to-LLMResponse" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="20" y="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FakeLLM-to-LLMResponse-m1" connectable="0" parent="FakeLLM-to-LLMResponse" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="29" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ConversationMemory-to-Message" edge="1" parent="1" source="ConversationMemory" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=diamond;startFill=1;endArrow=none;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=1.0000000;exitY=0.7257143;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.2995951;entryDx=0;entryDy=0;entryPerimeter=0;" target="Message" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2095" y="419" />
+              <mxPoint x="2095" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ConversationMemory-to-Message-m0" connectable="0" parent="ConversationMemory-to-Message" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="22" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ConversationMemory-to-Message-m1" connectable="0" parent="ConversationMemory-to-Message" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=19;fontStyle=1;fontFamily=Arial;fontColor=#182D44;resizable=0;spacing=0;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-29" y="-19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Agent-to-AgentError" edge="1" parent="1" source="Agent" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=open;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=0.8064516;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5023256;entryY=0.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="AgentError" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="126" />
+              <mxPoint x="2268" y="126" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AgentError-to-LLMAgentError" edge="1" parent="1" source="AgentError" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=1.0000000;exitY=0.4901961;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.4901961;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMAgentError" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LLMError-to-LLMAgentError" edge="1" parent="1" source="LLMError" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.5023256;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2465116;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMAgentError" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2268" y="339" />
+              <mxPoint x="2493" y="339" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ToolError-to-LLMAgentError" edge="1" parent="1" source="ToolError" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=block;endFill=0;startSize=13;endSize=15;dashed=0;dashPattern=4 3;exitX=0.7209302;exitY=0.0000000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7209302;entryY=1.0000000;entryDx=0;entryDy=0;entryPerimeter=0;" target="LLMAgentError" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ReActStrategy-to-Message" edge="1" parent="1" source="ReActStrategy" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#435971;strokeWidth=2.3;startArrow=none;startFill=0;endArrow=open;endFill=0;startSize=13;endSize=15;dashed=1;dashPattern=4 3;exitX=1.0000000;exitY=0.4795539;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000000;entryY=0.7449393;entryDx=0;entryDy=0;entryPerimeter=0;" target="Message" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1435" y="1545" />
+              <mxPoint x="1435" y="1731" />
+              <mxPoint x="2095" y="1731" />
+              <mxPoint x="2095" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="visibility" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=25;fontColor=#182D44;fontStyle=1;strokeColor=none;fillColor=none;" value="Quy ước thành viên" vertex="1">
+          <mxGeometry height="40" width="495" x="2160" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="visibilityRule" parent="1" style="rounded=0;strokeColor=none;fillColor=#BCCBD8;" value="" vertex="1">
+          <mxGeometry height="2" width="495" x="2160" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="mark-0" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#182D44;fontStyle=1;strokeColor=none;fillColor=none;" value="+" vertex="1">
+          <mxGeometry height="33" width="126" x="2160" y="1428" as="geometry" />
+        </mxCell>
+        <mxCell id="meaning-0" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#4A627A;fontStyle=0;strokeColor=none;fillColor=none;" value="Công khai (public)" vertex="1">
+          <mxGeometry height="33" width="368" x="2291" y="1428" as="geometry" />
+        </mxCell>
+        <mxCell id="mark-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#182D44;fontStyle=1;strokeColor=none;fillColor=none;" value="-" vertex="1">
+          <mxGeometry height="33" width="126" x="2160" y="1471" as="geometry" />
+        </mxCell>
+        <mxCell id="meaning-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#4A627A;fontStyle=0;strokeColor=none;fillColor=none;" value="Riêng tư (private)" vertex="1">
+          <mxGeometry height="33" width="368" x="2291" y="1471" as="geometry" />
+        </mxCell>
+        <mxCell id="mark-2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#182D44;fontStyle=1;strokeColor=none;fillColor=none;" value="#" vertex="1">
+          <mxGeometry height="33" width="126" x="2160" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="meaning-2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#4A627A;fontStyle=0;strokeColor=none;fillColor=none;" value="Được bảo vệ (protected)" vertex="1">
+          <mxGeometry height="33" width="368" x="2291" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="mark-4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#182D44;fontStyle=2;strokeColor=none;fillColor=none;" value="In nghiêng" vertex="1">
+          <mxGeometry height="33" width="126" x="2140" y="1567" as="geometry" />
+        </mxCell>
+        <mxCell id="meaning-4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#4A627A;fontStyle=0;strokeColor=none;fillColor=none;" value="Lớp hoặc phương thức trừu tượng" vertex="1">
+          <mxGeometry height="33" width="368" x="2291" y="1567" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
