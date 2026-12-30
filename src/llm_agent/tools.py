@@ -174,6 +174,120 @@ class LookupTool(LocalDataTool):
             raise ToolError(f"Not found key {key!r} in category {category!r}.")
         return str(value)
 
+class FileSearchTool(LocalDataTool):
+    """Read or search text files safely inside data_dir."""
+
+    def __init__(self, data_dir: Path = Path("data")) -> None:
+        """Initialize the file search tool."""
+        super().__init__("file_search",
+                         "Read and search text files safely inside datadir",
+                         data_dir
+        )
+
+    def execute(self, args: dict[str, object]) -> str:
+        """Read a file in data_dir or filter lines by optional query."""
+        filename = args.get("filename")
+        if not isinstance(filename, str) or not filename.strip():
+            raise ToolError("Filename must be a non-empty string.")
+        path = self._resolve_safe_path(filename.strip())
+        try:
+            if path.is_dir():
+                raise ToolError(f"Path is a directory: {filename}")
+            text = path.read_text(encoding="utf-8")
+        except (FileNotFoundError, OSError) as exc:
+            raise ToolError(f"Could not read file: {filename}") from exc
+
+        query = args.get("query")
+        if query is None:
+            return text
+        if not isinstance(query, str):
+            raise ToolError("Query must be a string.")
+        query = query.strip().lower()
+        if not query:
+            return text
+
+        matches = [line for line in text.splitlines() if query in line.lower()]
+        return "\n".join(matches) if matches else "No matches found."
+
+
+class NotesTool(LocalDataTool):
+    """Add, list, and search JSON notes safely inside data_dir."""
+
+    def __init__(
+        self,
+        data_dir: Path = Path("data"),
+        filename: str = "notes.json",
+    ) -> None:
+        """Initialize the notes tool."""
+        super().__init__("notes", "Add, list, and search notes.", data_dir)
+        self._filename = filename
+
+    def _load_notes(self, path: Path) -> list[str]:
+        """Load the note list from JSON, returning [] if missing."""
+        try:
+            if not path.exists():
+                return []
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise ToolError(f"Invalid JSON in {self._filename}") from exc
+        except OSError as exc:
+            raise ToolError(f"Could not read notes: {self._filename}") from exc
+
+        if not isinstance(data, list) or not all(
+            isinstance(note, str) for note in data
+        ):
+            raise ToolError("Notes must be a JSON list of strings.")
+        return data
+
+    def _save_notes(self, path: Path, notes: list[str]) -> None:
+        """Persist the note list as formatted UTF-8 JSON."""
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                json.dumps(notes, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except OSError as exc:
+            raise ToolError(f"Could not save notes: {self._filename}") from exc
+
+    def execute(self, args: dict[str, object]) -> str:
+        """Execute add, list, or search action on stored notes."""
+        action = args.get("action")
+        if not isinstance(action, str) or not action.strip():
+            raise ToolError("Action must be a non-empty string.")
+        action = action.strip().lower()
+        path = self._resolve_safe_path(self._filename)
+
+        if action == "add":
+            content = args.get("content")
+            if not isinstance(content, str) or not content.strip():
+                raise ToolError("Content must be a non-empty string.")
+            notes = self._load_notes(path)
+            notes.append(content.strip())
+            self._save_notes(path, notes)
+            return "Note saved."
+
+        if action == "list":
+            notes = self._load_notes(path)
+            if not notes:
+                return "No notes found."
+            return "\n".join(
+                f"{i}. {note}" for i, note in enumerate(notes, start=1)
+            )
+
+        if action == "search":
+            query = args.get("query")
+            if not isinstance(query, str) or not query.strip():
+                raise ToolError("Query must be a non-empty string.")
+            query = query.strip().lower()
+            notes = self._load_notes(path)
+            matches = [note for note in notes if query in note.lower()]
+            if not matches:
+                return "No matching notes found."
+            return "\n".join(matches)
+
+        raise ToolError(f"Unsupported action: {action!r}")
+
 
 class ToolRegistry:
     """Manage and execute registered tools polymorphically."""
@@ -240,6 +354,8 @@ class ToolRegistry:
         creators: dict[str, Callable[[], BaseTool]] = {
             "calculator": Calculator,
             "lookup": lambda: LookupTool(data_dir=data_dir),
+            "file_search": lambda: FileSearchTool(data_dir=data_dir),
+            "notes": lambda: NotesTool(data_dir=data_dir),
         }
 
         registry = cls()
