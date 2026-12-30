@@ -1,4 +1,4 @@
-"""Unit tests for BaseTool, Calculator, LocalDataTool, Lookup, and Registry."""
+"""Unit tests for tools and the tool registry."""
 
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from llm_agent.tools import (
     Calculator,
     LocalDataTool,
     LookupTool,
+    NotesTool,
     ToolRegistry,
 )
 
@@ -132,6 +133,88 @@ def test_lookup_tool_valid_and_error_cases(tmp_path: Path) -> None:
     path.write_text("[]", encoding="utf-8")
     with pytest.raises(ToolError, match="must be object"):
         tool.execute(query)
+
+
+def test_file_search_from_config(tmp_path: Path) -> None:
+    """Search files in the directory supplied to the registry."""
+    config = tmp_path / "tools.json"
+    config.write_text('{"enabled_tools": ["file_search"]}', encoding="utf-8")
+    (tmp_path / "sample.txt").write_text("Alpha\nBeta", encoding="utf-8")
+
+    registry = ToolRegistry.from_config(config, data_dir=tmp_path)
+    args: dict[str, object] = {"filename": "sample.txt", "query": "beta"}
+    assert registry.execute("file_search", args) == "Beta"
+
+
+def test_notes_persist_list_and_search(tmp_path: Path) -> None:
+    """Store UTF-8 notes in order and search without changing their case."""
+    config = tmp_path / "tools.json"
+    config.write_text('{"enabled_tools": ["notes"]}', encoding="utf-8")
+    data_dir = tmp_path / "data"
+    tool = ToolRegistry.from_config(config, data_dir).get("notes")
+    assert tool.execute({"action": "list"}) == "No notes found."
+    assert not data_dir.exists()
+
+    notes = ["Học Python", "Đọc sách", "Tự học"]
+    for note in notes:
+        result = tool.execute({"action": " ADD ", "content": f" {note} "})
+        assert result == "Note saved."
+    assert (data_dir / "notes.json").read_text(encoding="utf-8") == json.dumps(
+        notes, ensure_ascii=False, indent=2
+    )
+
+    reader = NotesTool(data_dir)
+    assert reader.execute({"action": "list"}) == (
+        "1. Học Python\n2. Đọc sách\n3. Tự học"
+    )
+    assert reader.execute({"action": "search", "query": " HỌC "}) == (
+        "Học Python\nTự học"
+    )
+    assert reader.execute({"action": "search", "query": "xyz"}) == (
+        "No matching notes found."
+    )
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        {},
+        {"action": 1},
+        {"action": " "},
+        {"action": "delete"},
+        {"action": "add", "content": " "},
+        {"action": "add", "content": 0},
+        {"action": "search"},
+        {"action": "search", "query": " "},
+        {"action": "search", "query": False},
+    ],
+)
+def test_notes_invalid_args(tmp_path: Path, args: dict[str, object]) -> None:
+    """Reject invalid actions and arguments without creating a file."""
+    with pytest.raises(ToolError):
+        NotesTool(tmp_path).execute(args)
+    assert not (tmp_path / "notes.json").exists()
+
+
+@pytest.mark.parametrize("raw", ["{bad", "{}", '["valid", 1]'])
+def test_notes_invalid_data(tmp_path: Path, raw: str) -> None:
+    """Keep malformed or incompatible files intact when adding a note."""
+    path = tmp_path / "custom.json"
+    path.write_text(raw, encoding="utf-8")
+    with pytest.raises(ToolError):
+        NotesTool(tmp_path, path.name).execute(
+            {"action": "add", "content": "New"}
+        )
+    assert path.read_text(encoding="utf-8") == raw
+
+
+def test_notes_block_traversal(tmp_path: Path) -> None:
+    """Reject note paths that escape the data directory."""
+    tool = NotesTool(tmp_path / "data", "../outside.json")
+    with pytest.raises(ToolError, match="outside"):
+        tool.execute({"action": "add", "content": "New"})
+    assert not (tmp_path / "outside.json").exists()
+
 
 def test_tool_registry_operations_and_from_config(tmp_path: Path) -> None:
     """Register, execute polymorphically, copy safely, and load config."""
