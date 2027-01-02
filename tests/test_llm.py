@@ -1,12 +1,14 @@
 """Unit tests for FakeLLM and JSON script loading."""
 
 import json
+import urllib.error
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 import pytest
 
 from llm_agent.exceptions import LLMError
-from llm_agent.llm import FakeLLM
+from llm_agent.llm import FakeLLM, RealLLM
 from llm_agent.models import LLMResponse, Message
 
 
@@ -95,3 +97,86 @@ def test_fake_llm_from_json_invalid(tmp_path: Path) -> None:
         bad_file.write_text(content, encoding="utf-8")
         with pytest.raises(LLMError):
             FakeLLM.from_json(bad_file)
+
+
+def test_real_llm_init_and_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Read defaults from env vars and reject invalid arguments."""
+    monkeypatch.setenv("OLLAMA_MODEL", "llama3.2:3b")
+    monkeypatch.setenv("OLLAMA_HOST", "http://127.0.0.1:11434/")
+    llm = RealLLM()
+    assert llm.model_name == "llama3.2:3b"
+    assert llm.host == "http://127.0.0.1:11434"
+    assert "llama3.2:3b" in repr(llm)
+
+    with pytest.raises(ValueError):
+        RealLLM(model_name=" ")
+    with pytest.raises(ValueError):
+        RealLLM(host="  ")
+    with pytest.raises(ValueError):
+        RealLLM(timeout=0)
+
+
+def test_real_llm_generate_mock_success() -> None:
+    """Send chat payload to Ollama and parse a 4-key JSON response."""
+    inner_json = json.dumps(
+        {
+            "thought": "Need calc.",
+            "action": "calculator",
+            "action_input": {"expression": "2 + 2"},
+            "final_answer": None,
+        }
+    )
+    fake_http = MagicMock()
+    fake_http.read.return_value = json.dumps(
+        {"message": {"role": "assistant", "content": inner_json}}
+    ).encode("utf-8")
+    fake_http.__enter__.return_value = fake_http
+
+    llm = RealLLM(model_name="qwen2.5:3b", host="http://localhost:11434")
+    with patch("urllib.request.urlopen", return_value=fake_http) as mock_open:
+        resp = llm.generate(
+              [Message("user", "2 + 2?")],
+              tools=[{"name": "calculator", "description": "calc"}],
+        )
+        assert resp.action == "calculator"
+        assert resp.action_input == {"expression": "2 + 2"}
+        assert llm.call_count == 1
+        req = mock_open.call_args.args[0]
+        assert req.full_url == "http://localhost:11434/api/chat"
+
+
+def test_real_llm_generate_errors() -> None:
+    """Raise LLMError on empty messages or HTTP connection failure."""
+    llm = RealLLM(model_name="qwen2.5:3b", host="http://localhost:11434")
+    with pytest.raises(LLMError):
+        llm.generate([])
+    with patch(
+        "urllib.request.urlopen",
+        side_effect=urllib.error.URLError("down"),
+    ):
+        with pytest.raises(LLMError):
+            llm.generate([Message("user", "hi")])
+
+
+@pytest.mark.parametrize(
+    "raw_body",
+    [
+        "not-json",
+        "[]",
+        "{}",
+        json.dumps({"message": {"content": 123}}),
+        json.dumps({"message": {"content": "not-json"}}),
+        json.dumps({"message": {"content": "[]"}}),
+        json.dumps({"message": {"content": json.dumps({"thought": "x"})}}),
+    ],
+)
+def test_real_llm_parse_invalid_bodies(raw_body: str) -> None:
+    """Raise LLMError when Ollama returns malformed JSON bodies."""
+    fake_http = MagicMock()
+    fake_http.read.return_value = raw_body.encode("utf-8")
+    fake_http.__enter__.return_value = fake_http
+
+    llm = RealLLM(model_name="qwen2.5:3b", host="http://localhost:11434")
+    with patch("urllib.request.urlopen", return_value=fake_http):
+        with pytest.raises(LLMError):
+            llm.generate([Message("user", "hi")])
